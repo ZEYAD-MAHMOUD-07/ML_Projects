@@ -1,70 +1,118 @@
-# 🌾 Crop Yield Prediction (`Tons_per_hectare`)
 
-A data science and machine learning project focused on analyzing agricultural and environmental factors to predict crop yield (`Yield_tons_per_hectare`).
+# Crop Yield Prediction 🌾
 
----
+## Overview
+A Machine Learning project that predicts crop yield (tons per hectare) based on agricultural, environmental, and farming-related factors.
 
-## 📋 Overview
+The project explores different regression algorithms and deploys an optimized XGBoost model through an interactive Streamlit web application.
 
-Agricultural productivity depends heavily on soil properties, climate conditions, and farming practices. This project explores a structured dataset (`crop_yield.csv`) containing environmental and operational variables across different regions and crop types, preparing the foundation for regression modeling to forecast harvest output in tons per hectare.
+## Dataset
+The dataset contains agricultural information covering the following features:
 
----
+- Region
+- Soil Type
+- Crop Type
+- Rainfall
+- Temperature
+- Fertilizer Usage
+- Irrigation Usage
+- Weather Condition
+- Days to Harvest
 
-## 📊 Dataset Description
+**Target Variable:** `Yield_tons_per_hectare`
 
-The dataset (`crop_yield.csv`) consists of **9 input features** (categorical, boolean, and numerical) and **1 continuous target variable**:
+## Methodology
 
-| Column Name | Description | Data Type | Role |
-| :--- | :--- | :--- | :--- |
-| **`Region`** | Geographical region where cultivation occurred (e.g., North, South, West) | Categorical | Feature |
-| **`Soil_Type`** | Type of soil used (e.g., Sandy, Clay, Loam, Silt) | Categorical | Feature |
-| **`Crop`** | Type of crop planted (e.g., Cotton, Rice, Barley, Soybean, Wheat) | Categorical | Feature |
-| **`Rainfall_mm`** | Total rainfall recorded in millimeters | Numerical | Feature |
-| **`Temperature_Celsius`** | Average temperature during the growing period (°C) | Numerical | Feature |
-| **`Fertilizer_Used`** | Whether fertilizer was applied (`True` / `False`) | Boolean | Feature |
-| **`Irrigation_Used`** | Whether irrigation was utilized (`True` / `False`) | Boolean | Feature |
-| **`Weather_Condition`** | Dominant weather condition (e.g., Sunny, Cloudy, Rainy) | Categorical | Feature |
-| **`Days_to_Harvest`** | Number of days required until crop harvest | Numerical | Feature |
-| **`Yield_tons_per_hectare`** | Total crop yield produced in tons per hectare | Numerical | **Target** |
+The project follows these main steps:
 
----
+1. Data Exploration and Analysis
+2. Data Cleaning and Preprocessing
+3. Feature Encoding and Scaling
+4. Train-Test Split (75% Training / 25% Testing)
+5. Model Training and Comparison
+6. Model Evaluation
+7. Model Deployment
 
-## 🛠️ Tech Stack & Libraries
+## Machine Learning Models
 
-* **Language:** Python 3
-* **Data Manipulation:** `numpy`, `pandas`
-* **Data Visualization:** `matplotlib`, `seaborn`
-* **Machine Learning:** `scikit-learn`
-* **Environment:** Jupyter Notebook / JupyterLab
+Several regression algorithms were implemented and evaluated:
 
----
+- Linear Regression
+- Decision Tree Regressor
+- Random Forest Regressor
+- K-Nearest Neighbors (KNN)
+- Gradient Boosting Regressor
+- AdaBoost Regressor
+- XGBoost Regressor
 
-To make the crop yield prediction model accessible and interactive, this project includes a **Streamlit** web application (`app.py`). Users can input agricultural and environmental parameters in real time to generate instant yield forecasts (`Yield_tons_per_hectare`).
+**Evaluation Metrics:**
+- R² Score
+- Mean Absolute Error (MAE)
+- Mean Squared Error (MSE)
 
-### ✨ Key App Features
-* **Interactive Parameter Controls:** Input fields, dropdown menus, and toggles for `Region`, `Soil_Type`, `Crop`, `Rainfall_mm`, `Temperature_Celsius`, `Fertilizer_Used`, `Irrigation_Used`, `Weather_Condition`, and `Days_to_Harvest`.
-* **Real-Time Inference:** Loads the trained regression pipeline/model to compute and display predicted crop yield in tons per hectare immediately upon submission.
-* **Input Validation & Clean Layout:** Structured sidebar/main panel layout designed for clear, error-free user interaction.
+**Selected Model:** XGBoost Regressor
 
----
+## Web Application
 
-## 🛠️ Tech Stack & Libraries
+The project includes an interactive web application built with Streamlit.
 
-* **Language:** Python 3
-* **Data Manipulation:** `numpy`, `pandas`
-* **Data Visualization:** `matplotlib`, `seaborn`
-* **Machine Learning:** `scikit-learn`
-* **Web Framework:** `streamlit`
-* **Environment:** Jupyter Notebook / JupyterLab
+Users can enter agricultural and environmental parameters to obtain an estimated crop yield.
 
----
+### Application Features
+- Select region, soil type, and crop.
+- Enter rainfall and temperature values.
+- Specify weather conditions.
+- Select fertilizer and irrigation usage.
+- Enter the expected days to harvest.
+- Generate an instant crop yield prediction.
 
-## 📁 Project Structure
+## Technologies Used
+
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- Scikit-learn
+- XGBoost
+- Streamlit
+- Joblib
+
+## Project Structure
 
 ```text
-Crops Data/
-├── Tons_per_hectare.ipynb   # Main Jupyter Notebook for EDA, preprocessing, and modeling
-├── app.py                   # Streamlit web application for interactive predictions
-├── model.pkl                # Saved/serialized trained model (update filename if different)
-├── crop_yield.csv           # Dataset file
-└── README.md                # Project documentation
+Crop-Yield-Prediction/
+│
+├── app.py
+├── Tons_per_hectare.ipynb
+├── xgb_pipeline.pkl
+├── crop_yield.csv
+└── README.md
+```
+
+## Installation and Usage
+
+### 1. Clone the Repository
+
+```bash
+git clone <repository-url>
+cd Crop-Yield-Prediction
+```
+
+### 2. Install Dependencies
+
+```bash
+pip install pandas numpy matplotlib seaborn scikit-learn xgboost streamlit joblib
+```
+
+### 3. Run the Application
+
+Make sure `xgb_pipeline.pkl` is in the same directory as `app.py`.
+
+```bash
+streamlit run app.py
+```
+
+## Project Goal
+
+To demonstrate how Machine Learning can be applied to agricultural data to estimate crop productivity and support data-driven farming decisions.
