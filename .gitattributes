@@ -1,2 +1,0 @@
-Crops_yield/** filter=lfs diff=lfs merge=lfs -text
-Hotel_bookings/** filter=lfs diff=lfs merge=lfs -text
